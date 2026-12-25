@@ -1,0 +1,14 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+    steps:
+      - run: apk add --no-cache gmp mpc1 mpfr4 make
+      - uses: actions/checkout@v4
+      - run: psp-cmake . && make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameBola
+          path: EBOOT.PBP
