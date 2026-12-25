@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.11)
+project(gamebola C)
+add_executable(gamebola main.c)
+target_link_libraries(gamebola pspctrl)
+create_pbp_file(TARGET gamebola TITLE "Game Bola")
